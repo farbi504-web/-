@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARTframe_mm | ليكادر للحيط — توصيل 69 ولاية</title>
+<meta name="description" content="ليكادر ديكور: سيارات، كرة، موسيقى وفن. الدفع عند الاستلام والتوصيل لـ 69 ولاية.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-wall="">
+<div class="wallpaint">
+  <header class="wrap">
+    <a class="id" href="#"><img src="img/logo.jpg" alt=""><span dir="ltr">ARTframe_mm</span></a>
+    <button class="cart" data-open>السلة <b data-count>0</b></button>
+  </header>
+
+  <div class="hero wrap">
+    <div class="say">
+      <h1>حيطك راهو<br>يستنى</h1>
+      <p>ليكادر سيارات، كرة، موسيقى وفن. نوصلوهم حتى لعندك في 69 ولاية وتخلص كي تشدهم في يدك.</p>
+      <a class="btn" href="#shop">شوف المجموعة</a>
+    </div>
+    <div class="salon" id="wall"></div>
+  </div>
+
+  <main id="shop" class="wrap">
+    <div class="bar">
+      <nav class="rooms" id="chips" aria-label="الأقسام"></nav>
+      <input type="search" id="q" placeholder="قلّب: Porsche، Messi…" aria-label="بحث">
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<div class="paper">
+  <section class="wrap how">
+    <h2>من السلة حتى للحيط</h2>
+    <ol>
+      <li><h3>اختار</h3><p>زيد الليكادر اللي عجبوك للسلة.</p></li>
+      <li><h3>عمّر معلوماتك</h3><p>الاسم، الهاتف، الولاية والبلدية. سعر التوصيل يبان قدامك.</p></li>
+      <li><h3>نعيطولك ونبعثو</h3><p>نأكدو الطلب بالهاتف، وتخلص كي يوصلك.</p></li>
+    </ol>
+  </section>
+  <section class="wrap faq">
+    <h2>تسقسي؟</h2>
+    <div>
+      <details><summary>قداه سعر التوصيل؟</summary><p>يبان في الطلب كي تختار الولاية وتقرر للمنزل ولا للمكتب.</p></details>
+      <details><summary>كيفاش نخلص؟</summary><p>كاش عند الاستلام.</p></details>
+      <details><summary>عندي تصميم في بالي، ممكن؟</summary><p>ابعثهولنا على انستغرام ونشوفوه معاك.</p></details>
+    </div>
+  </section>
+  <footer class="wrap">
+    <span dir="ltr">ARTframe_mm</span>
+    <a data-ig target="_blank" rel="noopener">انستغرام <bdi dir="ltr">@<span data-handle></span></bdi></a>
+  </footer>
+</div>
+
+<button class="btn fab" data-open id="fab" hidden>كمّل الطلب <b data-count>0</b></button>
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-label="السلة والطلب" hidden>
+  <div class="top"><h2>طلبك</h2><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div id="items"></div>
+  <form id="form" novalidate>
+    <label>الاسم واللقب<input name="name" autocomplete="name" required></label>
+    <label>رقم الهاتف<input name="phone" type="tel" inputmode="numeric" dir="ltr" placeholder="0550 00 00 00" autocomplete="tel" required></label>
+    <div class="two">
+      <label>الولاية<select name="wilaya" required></select></label>
+      <label>البلدية<select name="commune" required></select></label>
+    </div>
+    <div class="two">
+      <label class="opt"><input type="radio" name="type" value="home" checked><span>للمنزل <b data-fee="home"></b></span></label>
+      <label class="opt"><input type="radio" name="type" value="desk"><span>للمكتب <b data-fee="desk"></b></span></label>
+    </div>
+    <label>العنوان<input name="address" autocomplete="street-address" placeholder="الحي، الشارع…"></label>
+    <label>ملاحظة (اختياري)<textarea name="note" rows="2"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="sum"><div><span>المنتجات</span><span id="sub"></span></div><div><span>التوصيل</span><span id="fee"></span></div><div class="t"><span>المجموع</span><span id="total"></span></div></div>
+    <p class="error" id="error" role="alert"></p>
+    <button class="btn" id="send">أكد الطلب</button>
+  </form>
+  <div id="done" hidden></div>
+</aside>
+<div class="lightbox" id="box" role="dialog" hidden><button class="x" data-shut aria-label="إغلاق">×</button><div id="boxBody"></div></div>
+
+<script src="catalog.js"></script>
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
