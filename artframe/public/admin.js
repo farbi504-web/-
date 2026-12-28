@@ -2,8 +2,8 @@
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ST = { new: 'جديد', confirmed: 'مؤكد', shipped: 'تم الإرسال', delivered: 'وصل', returned: 'مرتجع', cancelled: 'ملغى' };
-  const TABS = { orders: 'الطلبات', products: 'المنتجات', delivery: 'أسعار التوصيل', courier: 'شركة التوصيل', shop: 'الإعدادات' };
-  let pass = '', data, tab = 'orders', filter = '';
+  const TABS = { overview: 'نظرة عامة', orders: 'الطلبات', products: 'المنتجات', delivery: 'أسعار التوصيل', courier: 'شركة التوصيل', shop: 'الإعدادات' };
+  let pass = '', data, tab = 'overview', filter = '';
 
   async function api(action, body) {
     const r = await fetch('api/admin/' + action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin': encodeURIComponent(pass) }, body: JSON.stringify(body || {}) });
@@ -23,6 +23,30 @@
   };
 
   const views = {
+    overview() {
+      const orders = data.orders || [];
+      const count = key => orders.filter(o => o.status === key).length;
+      const revenue = orders.filter(o => o.status === 'delivered').reduce((s, o) => s + Number(o.total || 0), 0);
+      const pending = count('new') + count('confirmed');
+      const recent = [...orders].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,5);
+      const bars = Object.entries(ST).map(([k,v]) => {
+        const n = count(k), pct = orders.length ? Math.round(n * 100 / orders.length) : 0;
+        return `<div class="statbar"><span>${v}</span><div><i style="width:${pct}%"></i></div><b>${n}</b></div>`;
+      }).join('');
+      return `<section class="welcome box"><div><span class="eyebrow">ARTFRAME / ADMIN</span><h2>مرحبا بيك في لوحة التحكم</h2><p class="muted">من هنا تقدر تسيّر المتجر والطلبات والمخزون.</p></div><button class="btn" data-tab="orders">شوف الطلبات ←</button></section>
+      <div class="stats-grid">
+        <article class="stat-card"><span>إجمالي الطلبات</span><strong>${orders.length}</strong><small>جميع الطلبات المسجلة</small></article>
+        <article class="stat-card"><span>طلبات تحتاج متابعة</span><strong>${pending}</strong><small>جديد + مؤكد</small></article>
+        <article class="stat-card"><span>طلبات تم توصيلها</span><strong>${count('delivered')}</strong><small>طلبات مكتملة</small></article>
+        <article class="stat-card accent"><span>المبيعات المستلمة</span><strong>${revenue.toLocaleString('fr-DZ')} <small>دج</small></strong><small>من الطلبات التي وصلت</small></article>
+      </div>
+      <div class="overview-grid">
+        <section class="box"><div class="section-head"><h3>حالة الطلبات</h3><span class="muted">توزيع الطلبات حسب الحالة</span></div>${bars || '<p class="muted">ما كاين حتى طلب حالياً.</p>'}</section>
+        <section class="box"><div class="section-head"><h3>اختصارات</h3><span class="muted">وصول سريع</span></div><div class="quick-links"><button data-tab="products">＋ إدارة المنتجات</button><button data-tab="delivery">◉ أسعار التوصيل</button><button data-tab="courier">↗ شركة التوصيل</button><button data-tab="shop">⚙ إعدادات المتجر</button></div></section>
+      </div>
+      <section class="box"><div class="section-head"><h3>آخر الطلبات</h3><button class="btn ghost" data-tab="orders">كل الطلبات</button></div>
+      ${recent.length ? recent.map(o => `<div class="recent-order"><div><b>${esc(o.name)}</b><small dir="ltr">${esc(o.id)}</small></div><span class="muted">${new Date(o.date).toLocaleDateString('fr-DZ')}</span><b>${Number(o.total || 0).toLocaleString('fr-DZ')} دج</b><span class="status-pill s-${esc(o.status)}">${ST[o.status] || esc(o.status)}</span></div>`).join('') : '<p class="muted">ما كاين حتى طلب حتى الآن.</p>'}</section>`;
+    },
     orders() {
       const list = data.orders.filter(o => !filter || o.status === filter);
       const sales = data.orders.filter(o => o.status === 'delivered').reduce((s, o) => s + o.subtotal, 0);
@@ -97,6 +121,7 @@
   document.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.tab) { tab = t.dataset.tab; say(''); return draw(); }
+    if (t.hasAttribute('data-logout')) { pass = ''; data = null; $('#app').hidden = true; $('#login').hidden = false; $('#pass').value = ''; say(''); return; }
     const act = t.dataset.act; if (!act) return;
     const box = t.closest('.box');
     if (act === 'refresh') run(load);
